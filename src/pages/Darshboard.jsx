@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { assets, dashboard_data } from '../assets/assets'
+import { assets, blog_data, dashboard_data } from '../assets/assets.js'
+import CommentTableData from '../components/CommentTableData';
 
 const Darshboard = () => {
 
@@ -10,12 +11,17 @@ const Darshboard = () => {
     drafts:4
   })
 
+  const [blog, setBlog] = useState([]);
+
   const fetchDarshboardData = async () => {
     setDarshboardData(dashboard_data)
   }
 
+
+
   useEffect(()=> {
     fetchDarshboardData()
+    setBlog(darshboardData.recentBlogs);
   },[])
 
   return (
@@ -62,7 +68,12 @@ const Darshboard = () => {
               </tr>
             </thead>
             <tbody>
-              
+              {
+                darshboardData.recentBlogs &&
+                darshboardData.recentBlogs.map((blogItem, index) => (
+                  <CommentTableData key={blogItem.id} blog={blogItem} index={index + 1} fetchBlog={fetchDarshboardData}/>
+                ) )
+              }
             </tbody>
           </table>
         </div>
