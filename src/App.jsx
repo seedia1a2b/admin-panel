@@ -7,13 +7,14 @@ import ListBlog from './pages/ListBlog'
 import Login from './pages/Login'
 import Comment from './pages/Comment'
 import 'react-quill/dist/quill.snow.css';
+import AtomicLoader from './components/AtomicLoader'
 
 
 const App = () => {
   return (
     <div>
       <Routes>
-        <Route path='/' element={true ? <Layout /> : <Login />}>
+        <Route path='/' element={true ? <Layout /> : <AtomicLoader />}>
           <Route index element={<Darshboard />}/>
           <Route path='/addblog' element={<AddBlog />}/>
           <Route path='/listblog' element={<ListBlog />} />
